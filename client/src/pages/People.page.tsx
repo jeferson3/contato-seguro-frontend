@@ -1,6 +1,7 @@
 import { Button, Popconfirm, Row, Space, type TableColumnsType, Typography } from 'antd';
 
 import { DeleteOutlined, EditOutlined } from '@ant-design/icons';
+import { Show } from '@domain/@shared/Show';
 import { Table } from '@domain/@shared/Table';
 import { formatCpf } from '@domain/person/format-cpf';
 import { PeopleContextProvider } from '@domain/person/People.context';
@@ -60,16 +61,20 @@ export function People() {
                                 Cadastrar
                             </Button>
                         </Row>
-                        {error && <Button onClick={fetchPeople}>Tentar consultar pessoas novamente</Button>}
-                        {!error && (
+                        <Show when={Boolean(error)}>
+                            <Button onClick={fetchPeople}>Tentar consultar pessoas novamente</Button>
+                        </Show>
+                        <Show when={!error}>
                             <Table
                                 columns={columns}
                                 dataSource={people}
                                 loading={isLoading}
                             />
-                        )}
+                        </Show>
 
-                        {selected !== undefined && <PersonModal />}
+                        <Show when={selected !== undefined}>
+                            <PersonModal />
+                        </Show>
                     </main>
                 );
             }}
