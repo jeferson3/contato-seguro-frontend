@@ -9,6 +9,7 @@ import type { Company } from '@domain/company/company.type';
 import { CompaniesActionsCell } from '@domain/company/components/CompaniesActionsCell';
 import { CreateCompanyModal } from '@domain/company/components/CreateCompanyModal';
 import { EditCompanyModal } from '@domain/company/components/EditCompanyModal';
+import { formatCnpj } from '@domain/company/format-cnpj';
 
 const COLUMNS: TableColumnsType<Company.Model> = [
     {
@@ -23,6 +24,7 @@ const COLUMNS: TableColumnsType<Company.Model> = [
     {
         title: 'CNPJ',
         dataIndex: 'cnpj',
+        render: (value: string) => formatCnpj(value),
     },
     {
         title: 'E-mail',
