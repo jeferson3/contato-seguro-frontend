@@ -60,6 +60,28 @@ docker compose stop
 docker compose up -d
 ```
 
+### Verificações antes do push
+
+Em cada novo clone, execute na raiz do repositório para ativar o hook `pre-push`:
+
+```bash
+git config --local core.hooksPath .githooks
+```
+
+Antes do envio, o hook roda o ESLint, a checagem do TypeScript e os testes no container `frontend`. Mantenha o container em execução ao rodar `git push`. Se alguma checagem falhar ou o container estiver indisponível, o push é bloqueado.
+
+Com Node.js, npm e as dependências do cliente instaladas no ambiente em que você executa o Git, rode o mesmo script manualmente a partir da raiz:
+
+```bash
+npm --prefix client run check_deploy
+```
+
+Com o container do front-end em execução, você também pode rodar a checagem pelo Docker:
+
+```bash
+docker compose exec frontend npm run check_deploy
+```
+
 ### Insomnia
 
 > [!NOTE]
