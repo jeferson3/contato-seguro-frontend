@@ -2,6 +2,8 @@ import type { useAppProps } from 'antd/es/app/context';
 
 import type { Service } from '@domain/@shared/service.type';
 
+type ErrorApp = { notification: Pick<useAppProps['notification'], 'error'> };
+
 export type MakeMessage = (response: Service.ServerException) => string | null;
 
 export function hasServiceError(response: Service.DefaultResponse | Service.ExceptionResponse): response is Service.ExceptionResponse {
@@ -15,7 +17,7 @@ export function hasServiceError(response: Service.DefaultResponse | Service.Exce
 }
 
 /** @warning Depends on React and Antd! */
-export function handleServiceError({ notification }: useAppProps, response: Service.ExceptionResponse, makeMessage?: MakeMessage): void {
+export function handleServiceError({ notification }: ErrorApp, response: Service.ExceptionResponse, makeMessage?: MakeMessage): void {
     console.log('%cA service error has been detected!', 'background-color: #871f1f; color: white');
 
     if (response instanceof Error)
