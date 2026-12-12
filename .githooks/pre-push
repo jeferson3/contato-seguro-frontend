@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+
+cd "$(git rev-parse --show-toplevel)"
+exec docker compose exec -T frontend npm run check_deploy
