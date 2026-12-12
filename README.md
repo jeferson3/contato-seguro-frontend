@@ -25,23 +25,28 @@ Por padrão, os candidatos recebem o projeto como um arquivo compactado.
 
 1. Descompactar o arquivo compactado em um local de sua escolha
 2. Acessar o local escolhido no passo anterior
-3. Inicializar os containers
+3. Criar o arquivo de ambiente `.env.dev` a partir do exemplo na raiz do projeto.
+    ```bash
+    cp .env.example .env.dev
+    ```
+    No PowerShell, use `Copy-Item .env.example .env.dev`. Se `.env.dev` já existir, preserve suas configurações locais.
+4. Inicializar os containers
     ```bash
     docker compose up -d
     ```
-4. Acessar o container da **API**
+5. Acessar o container da **API**
     ```bash
     docker compose exec api bash
     ```   
-5. Instalar as dependências com **Composer**
+6. Instalar as dependências com **Composer**
     ```bash
     composer install
     ```   
-6. Configurar o banco de dados com **Phinx**
+7. Configurar o banco de dados com **Phinx**
     ```bash
     composer run phinx:migrate
     ```
-7. Popular o banco com dados de exemplo
+8. Popular o banco com dados de exemplo
     ```bash
     composer run phinx:seed
     ```
