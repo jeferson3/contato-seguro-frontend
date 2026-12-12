@@ -43,6 +43,7 @@ export function EditCompanyModal() {
         if (hasServiceError(response))
             return handleServiceError(app, response);
 
+        app.notification.success({ message: 'Empresa atualizada com sucesso.' });
         close();
         fetchCompanies();
     };
@@ -62,6 +63,10 @@ export function EditCompanyModal() {
             <Form
                 form={form}
                 onFinish={onFinish}
+                onFinishFailed={({ errorFields }) => app.notification.error({
+                    message: 'Confira os campos do formulário.',
+                    description: errorFields[0]?.errors[0],
+                })}
                 name="editCompany"
                 layout="vertical"
                 autoComplete="off"

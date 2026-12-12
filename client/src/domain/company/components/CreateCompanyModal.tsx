@@ -32,6 +32,7 @@ export function CreateCompanyModal() {
         if (hasServiceError(response))
             return handleServiceError(app, response);
 
+        app.notification.success({ message: 'Empresa cadastrada com sucesso.' });
         close();
         fetchCompanies();
     };
@@ -51,6 +52,10 @@ export function CreateCompanyModal() {
             <Form
                 form={form}
                 onFinish={onFinish}
+                onFinishFailed={({ errorFields }) => app.notification.error({
+                    message: 'Confira os campos do formulário.',
+                    description: errorFields[0]?.errors[0],
+                })}
                 name="createCompany"
                 layout="vertical"
                 autoComplete="off"

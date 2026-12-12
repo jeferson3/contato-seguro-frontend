@@ -37,6 +37,7 @@ export function CompaniesActionsCell({ company }: Props) {
         if (hasServiceError(response))
             return handleServiceError(app, response);
 
+        app.notification.success({ message: 'Empresa excluída com sucesso.' });
         setIsPopconfirmVisible(false);
         fetchCompanies();
     };
