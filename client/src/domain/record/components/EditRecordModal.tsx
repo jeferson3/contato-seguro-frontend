@@ -46,6 +46,7 @@ export function EditRecordModal() {
         if (hasServiceError(response))
             return handleServiceError(app, response);
 
+        app.notification.success({ message: 'Relato atualizado com sucesso.' });
         close();
         fetchRecords();
     };
@@ -65,6 +66,10 @@ export function EditRecordModal() {
             <Form
                 form={form}
                 onFinish={onFinish}
+                onFinishFailed={({ errorFields }) => app.notification.error({
+                    message: 'Confira os campos do formulário.',
+                    description: errorFields[0]?.errors[0],
+                })}
                 name="editRecord"
                 layout="vertical"
                 autoComplete="off"

@@ -34,6 +34,7 @@ export function CreateRecordModal() {
         if (hasServiceError(response))
             return handleServiceError(app, response);
 
+        app.notification.success({ message: 'Relato cadastrado com sucesso.' });
         close();
         fetchRecords();
     };
@@ -53,6 +54,10 @@ export function CreateRecordModal() {
             <Form
                 form={form}
                 onFinish={onFinish}
+                onFinishFailed={({ errorFields }) => app.notification.error({
+                    message: 'Confira os campos do formulário.',
+                    description: errorFields[0]?.errors[0],
+                })}
                 name="createRecord"
                 layout="vertical"
                 autoComplete="off"
